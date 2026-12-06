@@ -156,23 +156,7 @@ python main.py
 
 Uygulama tek bir `FinanceApp` (`QMainWindow`) sınıfı etrafında kuruludur. Arayüz, veritabanı erişimi ve grafik üretimi bu sınıfın metotlarına ayrılmıştır.
 
-```mermaid
-flowchart TD
-    A([python main.py]) --> B[FinanceApp oluşturulur]
-    B --> C[_arayuz_olustur<br/>başlık · giriş paneli · kartlar · 3 sekme]
-    B --> D[db_hazirla<br/>SQL Server bağlantısı + tablo kontrolü]
-    B --> E[tema_uygula<br/>koyu tema]
-    C --> F{Kullanıcı giriş yapar}
-    F -->|kayıtlı| G[Oturum açılır]
-    F -->|kayıtlı değil| H[Yeni hesap onayı] --> G
-    G --> I[istatistikleri_guncelle]
-    G --> J[gecmis_listele]
-    G --> K[[➕ Ekle sekmesi]] -->|hareket_ekle| L[(hareketler)]
-    G --> M[[📋 Geçmiş sekmesi]] -->|filtrele · düzenle · sil| L
-    G --> N[[📊 Grafikler sekmesi]] -->|grafik_olustur| O[Pasta · Bar · Trend]
-    L --> I
-    L --> O
-```
+![Uygulama çalışma akışı](docs/calisma-akisi.png)
 
 ### Kod haritası (`main.py`)
 
@@ -199,23 +183,7 @@ flowchart TD
 
 Tablolar `db_hazirla()` tarafından, yoksa otomatik olarak oluşturulur.
 
-```mermaid
-erDiagram
-    kullanicilar ||--o{ hareketler : "sahibidir"
-    kullanicilar {
-        INT id PK "IDENTITY(1,1)"
-        NVARCHAR(100) ad_soyad UK "büyük harfle saklanır"
-    }
-    hareketler {
-        INT id PK "IDENTITY(1,1)"
-        INT kullanici_id FK
-        NVARCHAR(20) tip "Harcama | Gelir"
-        NVARCHAR(50) kategori
-        INT tutar "TL"
-        DATE tarih
-        NVARCHAR(200) not_alan
-    }
-```
+![Veritabanı şeması](docs/veritabani-semasi.png)
 
 ---
 
@@ -281,31 +249,3 @@ Hata bildirimleri ve öneriler için [Issues](https://github.com/EmreBudak09/Fin
 ⭐ Projeyi beğendiyseniz yıldız vermeyi unutmayın!
 
 </div>
-# 💰 FinanceApp - Kişisel Finans ve Harcama Takip Sistemi
-
-FinanceApp, kullanıcıların gelir ve giderlerini kategorize ederek takip etmelerini sağlayan, veri tabanı destekli ve görsel analiz imkanı sunan bir Python masaüstü uygulamasıdır. Özellikle aylık bütçe yönetimi yapmak isteyenler için pratik bir çözüm sunar.
-
-## ✨ Öne Çıkan Özellikler
-
-* **👤 Akıllı Kullanıcı Yönetimi:** * Uygulama açılışında kullanıcı adı sorgulama.
-    * Veri tabanında kayıtlı olmayan kullanıcılar için otomatik "Yeni Üye Oluştur" seçeneği.
-* **💸 Gelir ve Gider Takibi:** * Harcamaları **Akaryakıt, Eğlence, Gıda** gibi popüler kategorilere ayırabilme.
-    * Her işleme özel tutar girişi ve detaylı açıklama/not ekleme desteği.
-* **📊 Görsel Veri Analizi:** * Harcamalarınızı **Pasta (Pie Chart)** ve **Sütun (Bar Chart)** grafikleriyle anlık olarak görselleştirme.
-    * Hangi kategoriye ne kadar bütçe ayrıldığını tek bakışta görme imkanı.
-* **📅 Aylık Takip Sistemi:** * Aylık bazda sıfırlanan ve geçmiş hareketleri listeleyen düzenli yapı.
-
-## 🛠️ Teknik Altyapı
-
-* **Programlama Dili:** Python 3.x
-* **Veri Tabanı:** MS SQL Server (ODBC Driver 17)
-* **Grafik Kütüphanesi:** Matplotlib
-* **Arayüz:** [Kullandığım kütüphaneler: PyQt5 / Sys / pyodbc / datetime ]
-
-
-
-## 🚀 Kurulum ve Kullanım
-
-1. **Projeyi Klonlayın:**
-   ```bash
-   git clone [https://github.com/EmreBudak09/FinanceApp.git](https://github.com/EmreBudak09/FinanceApp.git)
